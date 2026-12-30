@@ -1,0 +1,25 @@
+name: Mantener Streamlit Activo
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  mantener-activo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar herramienta
+        run: pip install streamlit-wakeup==0.2.2
+
+      - name: Despertar Streamlit
+        env:
+          STREAMLIT_URL: ${{ vars.STREAMLIT_URL }}
+        run: |
+          streamlit-wakeup "https://clubmantarayas.streamlit.app/"
